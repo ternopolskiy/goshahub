@@ -48,33 +48,33 @@ openrouter:
 # Hardcoded keys - working keys from api-key.md
 api-keys:
   # DeepSeek R1T2 Chimera (tngtech/deepseek-r1t2-chimera:free)
-  deepseek: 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
-  deepseek-ai: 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
-  tngtech: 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
+  deepseek: YOUR_API_KEY
+  deepseek-ai: YOUR_API_KEY
+  tngtech: YOUR_API_KEY
   
   # xAI: Grok 4.1 Fast (x-ai/grok-4.1-fast)
-  grok: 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
-  xai: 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
-  x-ai: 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
+  grok: YOUR_API_KEY
+  xai: YOUR_API_KEY
+  x-ai: YOUR_API_KEY
   
   # Qwen3 Coder (qwen/qwen3-coder:free)
-  qwen: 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
-  qwen3: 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
-  alibaba: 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
+  qwen: YOUR_API_KEY
+  qwen3: YOUR_API_KEY
+  alibaba: YOUR_API_KEY
   
   # Z.AI: GLM 4.5 Air (z-ai/glm-4.5-air:free)
-  glm: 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
-  zhipuai: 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
-  z-ai: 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
-  z.ai: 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
+  glm: YOUR_API_KEY
+  zhipuai: YOUR_API_KEY
+  z-ai: YOUR_API_KEY
+  z.ai: YOUR_API_KEY
   
   # Kwaipilot: KAT-Coder-Pro (kwaipilot/kat-coder-pro:free)
-  kat: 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
-  kwaipilot: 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
-  kwai: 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
+  kat: YOUR_API_KEY
+  kwaipilot: YOUR_API_KEY
+  kwai: YOUR_API_KEY
   
   # Default fallback key
-  default: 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
+  default: YOUR_API_KEY
 
 # Rate Limiting Configuration
 rate-limit:
