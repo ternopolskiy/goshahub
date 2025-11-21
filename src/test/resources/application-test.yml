@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:16-alpine:///goshahub_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: test-secret-key-for-testing-purposes-only-minimum-256-bits
+  expiration: 3600000
+
+openrouter:
+  base-url: https://api.proxyapi.ru/openrouter/v1
+  timeout: 30000
+  max-retries: 3
+  backoff-base: 2000
+  api-keys:
+    deepseek/deepseek-r1: test-key
+    xai/grok-2-1212: test-key

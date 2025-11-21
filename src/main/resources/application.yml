@@ -1,0 +1,125 @@
+spring:
+  application:
+    name: goshahub
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/goshahub
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1111}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+    open-in-view: false
+  
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  
+  security:
+    jwt:
+      secret: ${JWT_SECRET:goshahub-super-secret-key-change-in-production-min-256-bits-required-for-hs512-algorithm}
+      expiration: 86400000 # 24 hours in milliseconds
+      refresh-expiration: 604800000 # 7 days in milliseconds
+
+# OpenRouter Configuration
+# Note: API keys are now configured per-model via environment variables
+# Each model uses its own dedicated API key based on provider
+openrouter:
+  base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+  timeout: 30000
+  retry:
+    max-attempts: 3
+    backoff-base: 2000
+
+# Model-Specific API Keys
+# Hardcoded keys - working keys from api-key.md
+api-keys:
+  # DeepSeek R1T2 Chimera (tngtech/deepseek-r1t2-chimera:free)
+  deepseek: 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
+  deepseek-ai: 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
+  tngtech: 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
+  
+  # xAI: Grok 4.1 Fast (x-ai/grok-4.1-fast)
+  grok: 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
+  xai: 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
+  x-ai: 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
+  
+  # Qwen3 Coder (qwen/qwen3-coder:free)
+  qwen: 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
+  qwen3: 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
+  alibaba: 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
+  
+  # Z.AI: GLM 4.5 Air (z-ai/glm-4.5-air:free)
+  glm: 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
+  zhipuai: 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
+  z-ai: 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
+  z.ai: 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
+  
+  # Kwaipilot: KAT-Coder-Pro (kwaipilot/kat-coder-pro:free)
+  kat: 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
+  kwaipilot: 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
+  kwai: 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
+  
+  # Default fallback key
+  default: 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
+
+# Rate Limiting Configuration
+rate-limit:
+  default-daily-limit: 100
+  global-per-minute: 1000
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.goshahub: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/goshahub.log
+    max-size: 10MB
+    max-history: 30
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json

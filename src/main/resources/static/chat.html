@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат - GoshaHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="profile-widget">
+                    <div class="profile-info" onclick="toggleProfileMenu()">
+                        <span class="username" id="profileUsername">Загрузка...</span>
+                        <span class="role-badge" id="profileRole">USER</span>
+                    </div>
+                    <div class="profile-menu" id="profileMenu" style="display: none;">
+                        <a href="#" onclick="event.preventDefault(); alert('Настройки профиля в разработке');">Настройки профиля</a>
+                        <a href="/admin.html" id="adminLink" style="display: none;">Админ-панель</a>
+                        <a href="#" onclick="event.preventDefault(); logout();">Выйти</a>
+                    </div>
+                </div>
+                <h2>GoshaHub</h2>
+                <button class="btn btn-accent" onclick="createNewChat()">+ Новый чат</button>
+            </div>
+            
+            <div class="chat-list" id="chatList">
+                <!-- Chats will be loaded here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" onclick="logout()">Выйти</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <h3 id="chatTitle">Выберите чат</h3>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <!-- Messages will be loaded here -->
+            </div>
+
+            <div class="input-container">
+                <textarea id="messageInput" placeholder="Введите сообщение..." rows="1"></textarea>
+                <button class="btn btn-accent" onclick="sendMessage()">Отправить</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Chat Modal -->
+    <div id="newChatModal" class="modal">
+        <div class="modal-content glass-card">
+            <h3>Новый чат</h3>
+            <div class="form-group">
+                <label for="chatTitle">Название чата</label>
+                <input type="text" id="chatTitleInput" placeholder="Мой чат">
+            </div>
+            <div class="form-group">
+                <label for="modelSelect">Выберите модель</label>
+                <select id="modelSelect">
+                    <!-- Models will be loaded here -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="systemPrompt">Системный промпт (опционально)</label>
+                <textarea id="systemPrompt" rows="3" placeholder="Ты полезный ассистент..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeNewChatModal()">Отмена</button>
+                <button class="btn btn-accent" onclick="submitNewChat()">Создать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/chat.js"></script>
+</body>
+</html>

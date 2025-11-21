@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GoshaHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <div class="admin-nav">
+                <a href="/chat.html" class="btn-secondary">Back to Chat</a>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- System Statistics -->
+            <section class="admin-section">
+                <h2>System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-value" id="totalUsers">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <p class="stat-value" id="activeUsers">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>New Users Today</h3>
+                        <p class="stat-value" id="newUsersToday">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Chats</h3>
+                        <p class="stat-value" id="totalChats">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Messages</h3>
+                        <p class="stat-value" id="totalMessages">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Tokens Used</h3>
+                        <p class="stat-value" id="totalTokens">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management -->
+            <section class="admin-section">
+                <h2>User Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search by username or email..." />
+                    <button onclick="searchUsers()" class="btn-primary">Search</button>
+                    <button onclick="loadAllUsers()" class="btn-secondary">Show All</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Chat Statistics -->
+            <section class="admin-section">
+                <h2>Recent Chats</h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Chat ID</th>
+                                <th>Title</th>
+                                <th>Username</th>
+                                <th>Model</th>
+                                <th>Messages</th>
+                                <th>Last Activity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="chatsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading chats...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Model Usage Statistics -->
+            <section class="admin-section">
+                <h2>Model Usage</h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Model ID</th>
+                                <th>Model Name</th>
+                                <th>Request Count</th>
+                                <th>Total Tokens</th>
+                                <th>Avg Tokens/Request</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modelsTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading model statistics...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
